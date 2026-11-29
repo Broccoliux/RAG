@@ -33,22 +33,26 @@ def test_add_stores_chunks_and_embeddings():
 
 
 
-def test_add_rejects_mismatched_lengths():
+def test_add_rejects_mismatched_chunks_and_embeddings():
     store = InMemoryVectorStore()
 
     chunks = [
-        chunk(
+        Chunk(
             id="chunk-1",
             document_id="doc-1",
-            content="python is usefull",
+            content="Python is useful.",
         ),
-        chunk(
+        Chunk(
             id="chunk-2",
             document_id="doc-1",
-            content="RAG retrieves information",
+            content="RAG retrieves information.",
         ),
     ]
 
-    embeddings = [[1.0,0.0,0.0]]
+    embeddings = [[1.0, 0.0, 0.0]]
 
-    with pytest.raises
+    with pytest.raises(
+        ValueError,
+        match="Each chunk must have exactly one embedding",
+    ):
+        store.add(chunks, embeddings)
