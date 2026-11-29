@@ -1,5 +1,6 @@
 import numpy as np
 
+from src import embeddings
 from src.models import Chunk, RetrievalResult
 
 
@@ -15,7 +16,12 @@ class InMemoryVectorStore:
         if not chunks:
             return
 
-        new_embeddings = np.asarray(embeddings, dtype=np.float32)
+        try:
+            new_embeddings = np.asarray(embeddings, dtype=np.float32)
+        except ValueError as exc:
+            raise ValueError(
+                "All embeddings must have the same dimensions"
+            ) from exc
 
         if new_embeddings.ndim != 2:
             raise ValueError("Embeddings must be a 2D array")
