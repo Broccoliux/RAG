@@ -56,3 +56,30 @@ def test_add_rejects_mismatched_chunks_and_embeddings():
         match="Each chunk must have exactly one embedding",
     ):
         store.add(chunks, embeddings)
+
+
+
+
+def test_add_rejects_mismatched_embedding_dimensions():
+    store = InMemoryVectorStore()
+
+    chunks = [
+        Chunk(
+            id="chunk-1",
+            document_id="doc-1",
+            content="First chunk.",
+        ),
+        Chunk(
+            id="chunk-2",
+            document_id="doc-1",
+            content="Second chunk.",
+        ),
+    ]
+
+    embeddings = [
+        [1.0, 0.0, 0.0],
+        [1.0, 0.0],
+    ]
+
+    with pytest.raises(ValueError, match="Embedding dimensions"):
+        store.add(chunks, embeddings)
