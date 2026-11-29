@@ -81,5 +81,8 @@ def test_add_rejects_mismatched_embedding_dimensions():
         [1.0, 0.0],
     ]
 
-    with pytest.raises(ValueError, match="Embedding dimensions"):
+    with pytest.raises(
+    ValueError,
+    match="All embeddings must have the same dimensions",
+):
         store.add(chunks, embeddings)
