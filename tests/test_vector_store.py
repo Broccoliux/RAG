@@ -86,3 +86,29 @@ def test_add_rejects_mismatched_embedding_dimensions():
     match="All embeddings must have the same dimensions",
 ):
         store.add(chunks, embeddings)
+
+
+
+
+        @pytest.mark.parametrize(
+            "embedding",
+            [
+                [1.0, float("nan"), 0.0],
+                [1.0, float("inf"), 0.0],
+                [1.0, float("-inf"), 0.0],
+            ],
+        )
+        def test_add_rejects_non_finite_embeddings(embedding):
+            store = InMemoryVectorStore()
+
+            chunk = chunk(
+                id="chunk-1",
+                document_id="doc-1",
+                content="test chunk",
+            )
+
+            with pytest.raises(
+                ValueError,
+                match="finite values",
+            ):
+                store.add([chunk], [embedding])
