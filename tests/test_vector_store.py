@@ -1,0 +1,31 @@
+import pytest
+
+from src.models import Chunk
+from src.vector_store import InMemoryVectorStore
+
+
+def test_add_stores_chunks_and_embeddings():
+    store = InMemoryVectorStore()
+
+    chunks = [
+        Chunk(
+            id="chunk-1",
+            document_id="doc-1",
+            content="Python is a programming language.",
+        ),
+        Chunk(
+            id="chunk-2",
+            document_id="doc-1",
+            content="RAG retrieves relevant information.",
+        ),
+    ]
+
+    embeddings = [
+        [1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0],
+    ]
+
+    store.add(chunks, embeddings)
+
+    assert len(store._chunks) == 2
+    assert store._embeddings.shape == (2, 3)
