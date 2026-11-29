@@ -1,4 +1,5 @@
 import pytest
+from torch import chunk
 
 from src.models import Chunk
 from src.vector_store import InMemoryVectorStore
@@ -29,3 +30,25 @@ def test_add_stores_chunks_and_embeddings():
 
     assert len(store._chunks) == 2
     assert store._embeddings.shape == (2, 3)
+
+
+
+def test_add_rejects_mismatched_lengths():
+    store = InMemoryVectorStore()
+
+    chunks = [
+        chunk(
+            id="chunk-1",
+            document_id="doc-1",
+            content="python is usefull",
+        ),
+        chunk(
+            id="chunk-2",
+            document_id="doc-1",
+            content="RAG retrieves information",
+        ),
+    ]
+
+    embeddings = [[1.0,0.0,0.0]]
+
+    with pytest.raises
