@@ -94,7 +94,9 @@ def test_add_rejects_mismatched_embedding_dimensions():
             "embedding",
             [
                 [1.0, float("nan"), 0.0],
+
                 [1.0, float("inf"), 0.0],
+                
                 [1.0, float("-inf"), 0.0],
             ],
         )
