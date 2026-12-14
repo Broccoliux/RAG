@@ -1,0 +1,5 @@
+The Kestrel X2 is a fictional racing drone built by Aerion Labs. It weighs 310 grams without the battery.
+The Kestrel X2 uses a 4S 1500mAh battery and reaches a top speed of 142 km/h. A full charge gives about 6 minutes of aggressive flight.
+Its flight controller runs on an STM32H7 chip, and the frame is made of 5mm carbon fiber.
+The default camera is a 1200TVL analog FPV camera with a 150 degree field of view.
+Aerion Labs released the Kestrel X2 in October 2023 at a price of 289 dollars.
