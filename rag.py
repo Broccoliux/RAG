@@ -7,13 +7,22 @@ def load_docs(folder="docs"):
         docs.append({"filename": path.name, "text": text})
     return docs
 
-if __name__ == "__main__":
-    docs = load_docs()
-    print(f"Loaded {len(docs)} docs")
+
+
+def chunk(text, size=200, overlap=40):
+# cuts one string on pieces.
+    chunk = []
+    start = 0
+    while start < len(text): # keep going until the text is ended
+         chunk.append(text[start:start + size])
+         start += size - overlap # gets 200 character from start
+    return chunk
+
+def chunk_docs(docs):
+    all_chunks = []
     for d in docs:
-        print(d["filename"], len(d["text"]))
+        for piece in chunk(d["text"]):
+            all_chunks.append({"source": d["filename"], "text": piece})
 
+    return all_chunks
 
-
-
-            
