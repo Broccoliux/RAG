@@ -2,6 +2,8 @@ from pathlib import Path
 from sentence_transformers import SentenceTransformer
 import numpy as np
 
+import ollama
+
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
 # funciton to reaf all text files from a folder and return a list of dictionaries with filename and text
@@ -49,13 +51,39 @@ def retrieve(question, chunks, vectors, k=3):
     return [(chunks[i], sims[i]) for i in top]
 
 
+
+def ask(question, chunks, vectors, k=3):
+    results = retrieve(question, chunks, vectors, k)
+    context = "\n\n".join(c["text"] for c, score in results)
+
+    prompt = (
+        "Answer the question using only the context below. "
+        "If the answer is not in the context, say \"I don't know\".\n\n"
+        f"Context:\n{context}\n\n"
+        f"Question: {question}"
+    )
+
+    response = ollama.chat(
+        model="qwen2.5:7b",
+        messages=[{"role": "user", "content": prompt}],
+    )
+
+    answer = response["message"]["content"]
+    sources = sorted({c["source"] for c, score in results})
+    return answer, sources, results
+
+
+
 if __name__ == "__main__":
     docs = load_docs()
     chunks = chunk_docs(docs)
     vectors = embed([c["text"] for c in chunks])
 
-    question = "What's the capital of France?"
-    for chunk_, score in retrieve(question, chunks, vectors):
-        print(f"{score:.3f} | {chunk_['source']}")
-        print(chunk_["text"])
-        print("---")
+    question = "What time does the cafe open?"
+    answer, sources, results = ask(question, chunks, vectors)
+
+    print("RETRIEVED:")
+    for c, score in results:
+        print(f"  {score:.3f} | {c['source']}")
+    print("\nANSWER:", answer)
+    print("SOURCES:", ", ".join(sources))
