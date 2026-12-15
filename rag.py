@@ -79,7 +79,7 @@ if __name__ == "__main__":
     chunks = chunk_docs(docs)
     vectors = embed([c["text"] for c in chunks])
 
-    question = "Who is the head barista?"
+    question = "What's the capital of France?"
     answer, sources, results = ask(question, chunks, vectors)
 
     print("RETRIEVED:")
