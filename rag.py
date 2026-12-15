@@ -1,5 +1,10 @@
 from pathlib import Path
+from sentence_transformers import SentenceTransformer
+import numpy as np
 
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+# funciton to reaf all text files from a folder and return a list of dictionaries with filename and text
 def load_docs(folder="docs"):
     docs = []
     for path in Path(folder).glob("*.txt"):
@@ -8,7 +13,7 @@ def load_docs(folder="docs"):
     return docs
 
 
-
+# function to chunk text into pieces of 200 characters with 40 character overlap
 def chunk(text, size=200, overlap=40):
 # cuts one string on pieces.
     chunk = []
@@ -18,6 +23,8 @@ def chunk(text, size=200, overlap=40):
          start += size - overlap # only move with 160 characters to keep 40 character overlap
     return chunk
 
+#function to run on every document and chunk it into pieces of 200 characters with 40 character overlap
+
 def chunk_docs(docs):
     all_chunks = []
     for d in docs:
@@ -26,12 +33,29 @@ def chunk_docs(docs):
 
     return all_chunks
 
+
+# function to create embeddings for each chunk of text
+
+def embed(texts):
+    return model.encode(texts)
+
+
+# function to retrieve the top k most similar chunks of text to a given question
+
+def retrieve(question, chunks, vectors, k=3):
+    q = model.encode([question])[0]
+    sims = vectors @ q / (np.linalg.norm(vectors, axis=1) * np.linalg.norm(q))
+    top = np.argsort(sims)[::-1][:k]
+    return [(chunks[i], sims[i]) for i in top]
+
+
 if __name__ == "__main__":
     docs = load_docs()
     chunks = chunk_docs(docs)
-    print(f"total chunks: {len(chunks)}")
+    vectors = embed([c["text"] for c in chunks])
 
-    for c in chunks[:3]:
+    question = "What time does the cafe open?"
+    for chunk_, score in retrieve(question, chunks, vectors):
+        print(f"{score:.3f} | {chunk_['source']}")
+        print(chunk_["text"])
         print("---")
-        print(c["source"])
-        print(c["text"])
