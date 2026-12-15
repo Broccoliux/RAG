@@ -54,7 +54,7 @@ if __name__ == "__main__":
     chunks = chunk_docs(docs)
     vectors = embed([c["text"] for c in chunks])
 
-    question = "How long can I borrow a book?"
+    question = "Who is the head barista?"
     for chunk_, score in retrieve(question, chunks, vectors):
         print(f"{score:.3f} | {chunk_['source']}")
         print(chunk_["text"])
