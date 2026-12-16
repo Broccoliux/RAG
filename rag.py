@@ -69,7 +69,11 @@ def ask(question, chunks, vectors, k=3):
     )
 
     answer = response["message"]["content"]
-    sources = sorted({c["source"] for c, score in results})
+    if "dont know" in answer.lower():
+        sources = []
+    else:
+        sources = sorted({c["source"] for c, score in results if score > 0.3})
+
     return answer, sources, results
 
 
@@ -93,5 +97,8 @@ if __name__ == "__main__":
         for c, score in results:
             print(f"  {score:.3f} | {c['source']}")
         print("\nANSWER:", answer)
-        print("SOURCES:", ", ".join(sources))
+        
+        if sources:
+            print("SOURCES:", ", ".join(sources))
+
         print()
