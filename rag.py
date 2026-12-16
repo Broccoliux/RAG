@@ -78,12 +78,20 @@ if __name__ == "__main__":
     docs = load_docs()
     chunks = chunk_docs(docs)
     vectors = embed([c["text"] for c in chunks])
+    print(f"Ready. {len(chunks)} chunks loaded. Type 'quit' to exit.\n")
 
-    question = "What's the capital of France?"
-    answer, sources, results = ask(question, chunks, vectors)
+    while True:
+        question = input("Ask: ").strip()
+        if question.lower() == "quit":
+            break
+        if not question:
+            continue
 
-    print("RETRIEVED:")
-    for c, score in results:
-        print(f"  {score:.3f} | {c['source']}")
-    print("\nANSWER:", answer)
-    print("SOURCES:", ", ".join(sources))
+        answer, sources, results = ask(question, chunks, vectors)
+
+        print("\nRETRIEVED:")
+        for c, score in results:
+            print(f"  {score:.3f} | {c['source']}")
+        print("\nANSWER:", answer)
+        print("SOURCES:", ", ".join(sources))
+        print()
