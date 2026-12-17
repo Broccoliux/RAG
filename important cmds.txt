@@ -1,0 +1,7 @@
+
+To activate the virtual enviroment
+source venv/bin/activate
+________________________________________
+
+To read the data by eye
+tail -n 1 queries.jsonl | python -m json.tool

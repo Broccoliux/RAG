@@ -1,7 +1,8 @@
 from pathlib import Path
 from sentence_transformers import SentenceTransformer
 import numpy as np
-
+import json
+from datetime import datetime
 import ollama
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
@@ -79,6 +80,23 @@ def ask(question, chunks, vectors, k=3):
     return answer, sources, results
 
 
+def log_query(question, answer, sources, results, path="queries.jsonl"):
+    record = {
+        "time": datetime.now().isoformat(timespec="seconds"),
+        "model": "qwen2.5:7b",
+        "settings": {"chunk_size": 200, "overlap": 40, "k": 3, "cutoff": 0.25},
+        "question": question,
+        "answer": answer,
+        "sources": sources,
+        "retrieved": [
+            {"source": c["source"], "score": round(float(score), 3), "text": c["text"]}
+            for c, score in results
+        ],
+    }
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
 
 if __name__ == "__main__":
     docs = load_docs()
@@ -94,6 +112,7 @@ if __name__ == "__main__":
             continue
 
         answer, sources, results = ask(question, chunks, vectors)
+        log_query(question, answer, sources, results)
 
         print("\nRETRIEVED:")
         for c, score in results:
