@@ -58,7 +58,8 @@ def ask(question, chunks, vectors, k=3):
 
     prompt = (
         "Answer the question using only the context below. "
-        "If the answer is not in the context, say \"I don't know\".\n\n"
+        "If the context only partly answers it, share what it does say. "
+        "If the context has nothing relevant, say \"I don't know\".\n\n"
         f"Context:\n{context}\n\n"
         f"Question: {question}"
     )
@@ -69,7 +70,7 @@ def ask(question, chunks, vectors, k=3):
     )
 
     answer = response["message"]["content"]
-    if "dont know" in answer.lower():
+    if "don't know" in answer.lower():
         sources = []
     else:
         sources = sorted({c["source"] for c, score in results if score > 0.3})
