@@ -73,7 +73,7 @@ def ask(question, chunks, vectors, k=3):
     if "don't know" in answer.lower():
         sources = []
     else:
-        sources = sorted({c["source"] for c, score in results if score > 0.3})
+        sources = sorted({c["source"] for c, score in results if score > 0.25})
 
     return answer, sources, results
 
