@@ -69,6 +69,7 @@ def ask(question, chunks, vectors, k=3):
     response = ollama.chat(
         model="qwen2.5:7b",
         messages=[{"role": "user", "content": prompt}],
+        options={"temperature": 0},
     )
 
     answer = response["message"]["content"]
