@@ -1,4 +1,6 @@
 from rag import load_docs, chunk_docs, embed, retrieve
+import json
+from datetime import datetime
 
 CUTOFF = 0.25
 
@@ -22,8 +24,11 @@ def run():
     docs = load_docs()
     chunks = chunk_docs(docs)
     vectors = embed([c["text"] for c in chunks])
+    note = input("What changed in this run? ")
 
+    failed = []
     passed = 0
+
     for question, expected in TESTS:
         results = retrieve(question, chunks, vectors, k=3)
         top_score = results[0][1]
@@ -35,10 +40,31 @@ def run():
             ok = expected in sources
 
         passed += ok
+
+        if not ok:
+            failed.append(question)
+
         status = "PASS" if ok else "FAIL"
         print(f"{status} | top {top_score:.3f} | {question}")
 
     print(f"\nRetrieval: {passed}/{len(TESTS)}")
+
+    record = {
+        "time": datetime.now().isoformat(timespec="seconds"),
+        "note": note,
+        "settings": {
+            "chunk_size": 200,
+            "overlap": 40,
+            "k": 3,
+            "cutoff": CUTOFF
+        },
+        "passed": passed,
+        "total": len(TESTS),
+        "failed": failed,
+    }
+
+    with open("eval_runs.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps(record) + "\n")
 
 if __name__ == "__main__":
     run()
