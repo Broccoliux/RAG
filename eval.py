@@ -39,8 +39,8 @@ def run():
         else:
             ok = expected in sources
 
-        passed += ok
-
+        passed += int(ok)
+        
         if not ok:
             failed.append(question)
 
