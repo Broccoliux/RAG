@@ -59,9 +59,9 @@ def ask(question, chunks, vectors, k=3):
 
     prompt = (
         "Answer the question using only the context below. "
-        "Treat closely related facts as relevant."
-        "If the context only partly answers it, share what it does say. "
-        "If the context has nothing relevant, say \"I don't know\".\n\n"
+        "If the context contains a fact that answers the question under a specific condition, "
+        "give that fact and mention the condition. "
+        "Only say \"I don't know\" if the context contains no fact that answers the question, even under a condition.\n\n"
         f"Context:\n{context}\n\n"
         f"Question: {question}"
     )
