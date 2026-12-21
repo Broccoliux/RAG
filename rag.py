@@ -58,12 +58,22 @@ def ask(question, chunks, vectors, k=3):
     context = "\n\n".join(c["text"] for c, score in results)
 
     prompt = (
-        "Answer the question using only the context below. "
-        "If the context contains a fact that answers the question under a specific condition, "
-        "give that fact and mention the condition. "
-        "Only say \"I don't know\" if the context contains no fact that answers the question, even under a condition.\n\n"
+        "Answer the question using only the context below.\n"
+        "Rules:\n"
+        "- If the context has a fact that answers the question, even under a condition, "
+        "state the fact and the condition. Do not say \"I don't know\" in that case.\n"
+        "- Only if the context has nothing relevant, reply exactly: I don't know.\n\n"
+        "Example 1\n"
+        "Context: The toaster toasts bread in 90 seconds on the default setting.\n"
+        "Question: How long does it take to toast bread?\n"
+        "Answer: About 90 seconds on the default setting.\n\n"
+        "Example 2\n"
+        "Context: The toaster toasts bread in 90 seconds on the default setting.\n"
+        "Question: What is the weather today?\n"
+        "Answer: I don't know.\n\n"
         f"Context:\n{context}\n\n"
-        f"Question: {question}"
+        f"Question: {question}\n"
+        "Answer:"
     )
 
     response = ollama.chat(
