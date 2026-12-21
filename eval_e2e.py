@@ -19,6 +19,13 @@ E2E = [
     ("What's the best coffee in Paris?", None),
     ("How much does a Tesla cost?", None),
     ("what is KFC mrans", None),
+    ("What is the Amber Latte made of?", "oat milk"),
+    ("How many books does the library have?", "48,000"),
+    ("What chip does the drone use?", "stm32h7"),
+    ("Is the cafe open on Sunday?", "closed"),
+    ("When does the coding club meet?", "thursday"),
+    ("What's the weather in Lahore today?", None),
+    ("Who won the 2022 World Cup?", None),
 ]
 
 def says_unknown(answer):
