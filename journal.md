@@ -15,7 +15,7 @@ rag works. eval.py gets 19/21. every question and eval run is logged.
 6. now that all the question in eval_e2e are pass we go harder.
 
 7. i made the prompt with examples and all 15 tests passsed, which is good but this does no mean system is good, cuz it only trained for that 15 question, we need to keep testing and improving
-
+8. added the more cases that were unseen and all passed that means i can trust it more.
 
 
 ## learned
