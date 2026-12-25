@@ -5,3 +5,5 @@
 {"time": "2026-12-21T19:53:23", "note": "few short promtts with examples", "model": "qwen2.5:7b", "passed": 15, "total": 15, "avg_seconds": 0.76, "failed": []}
 {"time": "2026-12-21T20:00:22", "note": "retest to see its not luck", "model": "qwen2.5:7b", "passed": 15, "total": 15, "avg_seconds": 0.76, "failed": []}
 {"time": "2026-12-21T20:02:00", "note": "added 5 more cases, which are unseen", "model": "qwen2.5:7b", "passed": 22, "total": 22, "avg_seconds": 0.58, "failed": []}
+{"time": "2026-12-25T16:31:48", "note": "retesting", "model": "qwen2.5:7b", "passed": 22, "total": 22, "avg_seconds": 0.92, "failed": []}
+{"time": "2026-12-25T16:40:04", "note": "fixed leftover chunk.", "model": "qwen2.5:7b", "passed": 22, "total": 22, "avg_seconds": 0.77, "failed": []}

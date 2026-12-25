@@ -22,7 +22,9 @@ def chunk(text, size=200, overlap=40):
     chunk = []
     start = 0
     while start < len(text): # keep going until the text is ended
-         chunk.append(text[start:start + size])  # gets 200 character from start
+         chunk.append(text[start:start + size]) # gets 200 character from start
+         if start + size >= len(text): # if the next chunk is bigger than the text, break
+            break   
          start += size - overlap # only move with 160 characters to keep 40 character overlap
     return chunk
 

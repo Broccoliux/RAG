@@ -1,3 +1,4 @@
 {"time": "2026-12-20T21:13:28", "note": "base line", "settings": {"chunk_size": 200, "overlap": 40, "k": 3, "cutoff": 0.25}, "passed": 13, "total": 13, "failed": []}
 {"time": "2026-12-20T21:16:38", "note": "harder questions", "settings": {"chunk_size": 200, "overlap": 40, "k": 3, "cutoff": 0.25}, "passed": 6, "total": 8, "failed": ["What's the best coffee in Paris?", "How much does a Tesla cost?"]}
 {"time": "2026-12-20T21:21:32", "note": "combined 21 cases", "settings": {"chunk_size": 200, "overlap": 40, "k": 3, "cutoff": 0.25}, "passed": 19, "total": 21, "failed": ["What's the best coffee in Paris?", "How much does a Tesla cost?"]}
+{"time": "2026-12-25T16:39:12", "note": "fixed leftover chunk.", "settings": {"chunk_size": 200, "overlap": 40, "k": 3, "cutoff": 0.25}, "passed": 19, "total": 21, "failed": ["What's the best coffee in Paris?", "How much does a Tesla cost?"]}
