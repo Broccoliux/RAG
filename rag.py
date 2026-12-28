@@ -4,15 +4,24 @@ import numpy as np
 import json
 from datetime import datetime
 import ollama
-
+from pypdf import PdfReader
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
 # funciton to reaf all text files from a folder and return a list of dictionaries with filename and text
+
 def load_docs(folder="docs"):
     docs = []
-    for path in Path(folder).glob("*.txt"):
-        text = path.read_text(encoding="utf-8")
-        docs.append({"filename": path.name, "text": text})
+    for path in sorted(Path(folder).glob("*")):
+        suffix = path.suffix.lower()
+        if suffix == ".txt":
+
+            text = path.read_text(encoding="utf-8")
+            docs.append({"filename": path.name, "page": 1, "text": text})
+        elif suffix == ".pdf":
+            reader = PdfReader(path)
+            for number, page in enumerate(reader.pages, start=1):
+                text = page.extract_text() or ""
+                docs.append({"filename": path.name, "page": number, "text": text})
     return docs
 
 
@@ -34,7 +43,7 @@ def chunk_docs(docs):
     all_chunks = []
     for d in docs:
         for piece in chunk(d["text"]):
-            all_chunks.append({"source": d["filename"], "text": piece})
+            all_chunks.append({"source": d["filename"], "page": d["page"], "text": piece})
 
     return all_chunks
 
