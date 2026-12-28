@@ -24,13 +24,14 @@ rag works. eval.py gets 19/21. every question and eval run is logged.
 11. i have donloaded 5 diff research papers, here below is what the will check
 
 **What each one will test in your pipeline**
-***Chess: equations, algorithm blocks, tables and chess move lists. These will give you messy chunks.
+
+Chess: equations, algorithm blocks, tables and chess move lists. These will give you messy chunks.
 Climate: large tables of numbers. Without a text layer that keeps table rows intact, you'll get number soup.
 Neuroscience: two-column layout, so text can come out interleaved.
 RAG survey: a good source of questions about the things you'll improve next, such as reranking and hybrid search.
 Behavioral economics: scanned, with no text layer. pypdf will return empty text for all 35 pages. That's your first real failure, and it's useful.
 All five end with long reference lists, which can be around 20-40% of a paper. Those chunks will compete with real content in retrieval.
-***
+
 
 ## learned
 - print the chunks first when something is wrong
