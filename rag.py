@@ -26,7 +26,7 @@ def load_docs(folder="docs"):
 
 
 # function to chunk text into pieces of 200 characters with 40 character overlap
-def chunk(text, size=200, overlap=40):
+def chunk(text, size=800, overlap=150):
 # cuts one string on pieces.
     chunk = []
     start = 0
