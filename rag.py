@@ -39,7 +39,7 @@ def chunk(text, size=800, overlap=150):
 
 #function to run on every document and chunk it into pieces of 200 characters with 40 character overlap
 
-def chunk_docs(docs):
+def chunk_docs(docs, size=200, overlap=40):
     all_chunks = []
     for d in docs:
         for piece in chunk(d["text"]):
