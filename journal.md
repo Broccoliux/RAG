@@ -21,7 +21,9 @@ rag works. eval.py gets 19/21. every question and eval run is logged.
 
 10. i am planing to use the reserch pdfs, cuzz that are hard and have higher dificulty
 
-11. i have donloaded 5 diff research papers, here below is what the will check
+11. i have donloaded 5 diff research papers, here below is what the will check\
+
+12. checking the RAG with these long pdfs, by evals..
 
 **What each one will test in your pipeline**
 
